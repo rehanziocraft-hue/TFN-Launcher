@@ -683,7 +683,7 @@ fun DashboardScreen() {
                             currentTab = "mods"
                         }
                         when (currentTab) {
-                            "music" -> MusicScreen(modifier = Modifier.fillMaxSize())
+                            "music" -> MusicScreen(onNavigateBack = { currentTab = "home" }, modifier = Modifier.fillMaxSize())
                             "mods" -> ModsScreen(
                                 onNavigateBack = { currentTab = modsBackTab },
                                 onOpenAccounts = { currentTab = "accounts" },
