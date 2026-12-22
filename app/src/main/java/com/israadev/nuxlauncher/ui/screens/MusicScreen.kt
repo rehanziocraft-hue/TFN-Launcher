@@ -11,6 +11,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.SkipNext
@@ -54,7 +55,7 @@ private const val TFN_MUSIC_PREFS = "tfn_music_library"
 private fun uriKey(trackId: Int) = "track_uri_$trackId"
 
 @Composable
-fun MusicScreen(modifier: Modifier = Modifier) {
+fun MusicScreen(onNavigateBack: () -> Unit, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val prefs = remember(context) { context.getSharedPreferences(TFN_MUSIC_PREFS, Context.MODE_PRIVATE) }
     var audioUris by remember {
@@ -152,6 +153,9 @@ fun MusicScreen(modifier: Modifier = Modifier) {
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = onNavigateBack) {
+                Icon(Icons.Default.ArrowBack, contentDescription = "Back")
+            }
             Icon(Icons.Outlined.LibraryMusic, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(30.dp))
             Column(Modifier.padding(start = 10.dp).weight(1f)) {
                 Text("TFN MUSIC", fontSize = 22.sp, fontWeight = FontWeight.Bold)
