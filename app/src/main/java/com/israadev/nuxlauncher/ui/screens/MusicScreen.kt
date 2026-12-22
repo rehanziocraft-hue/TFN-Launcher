@@ -173,9 +173,8 @@ fun MusicScreen(onNavigateBack: () -> Unit, modifier: Modifier = Modifier) {
         }
 
         Card(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().amberGlass(RoundedCornerShape(18.dp)),
             shape = RoundedCornerShape(18.dp),
-            modifier = Modifier.amberGlass(RoundedCornerShape(18.dp)),
             colors = CardDefaults.cardColors(containerColor = androidx.compose.ui.graphics.Color.Transparent)
         ) {
             Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
@@ -190,7 +189,7 @@ fun MusicScreen(onNavigateBack: () -> Unit, modifier: Modifier = Modifier) {
                 Row {
                     Text(formatMusicTime(positionMs), fontSize = 11.sp, color = AmberUi.TextDim)
                     Spacer(Modifier.weight(1f))
-                    Text(formatMusicTime(durationMs), fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(formatMusicTime(durationMs), fontSize = 11.sp, color = AmberUi.TextDim)
                 }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
                     IconButton(onClick = { controller?.seekToPreviousMediaItem() }, enabled = readyCount > 0) {
@@ -228,9 +227,8 @@ fun MusicScreen(onNavigateBack: () -> Unit, modifier: Modifier = Modifier) {
             items(TFN_MUSIC_TRACKS, key = { it.id }) { track ->
                 val hasAudio = audioUris.containsKey(track.id)
                 Card(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().amberGlass(RoundedCornerShape(14.dp)),
                     shape = RoundedCornerShape(14.dp),
-                    modifier = Modifier.amberGlass(RoundedCornerShape(14.dp)),
                     colors = CardDefaults.cardColors(
                         containerColor = if (currentTrackId == track.id) AmberUi.Accent.copy(alpha = 0.20f) else androidx.compose.ui.graphics.Color.Transparent
                     )
