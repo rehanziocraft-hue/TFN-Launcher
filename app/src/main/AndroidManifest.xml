@@ -18,6 +18,7 @@
 
     <!-- Rekam layar bawaan: service foreground bertipe mediaProjection (+ mikrofon bila dipilih) -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
     <!-- Pemasangan Forge: installer resmi berjalan di service foreground bertipe dataSync -->
@@ -252,6 +253,12 @@
             android:exported="false"
             android:process=":game"
             android:foregroundServiceType="mediaProjection|microphone" />
+
+        <!-- Pemutar musik TFN: MediaSessionService menjaga playback saat layar launcher tidak aktif. -->
+        <service
+            android:name=".core.TfnMusicService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
 
         <!-- Proses :forge sendiri: hidup hanya selama installer Forge berjalan, lalu dimatikan (tanpa RAM tersisa) -->
         <service

@@ -17,6 +17,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Extension
 import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.MusicNote
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Settings
@@ -46,6 +47,7 @@ data class NuxNavItem(
 val NUX_NAV_ITEMS = listOf(
     NuxNavItem("home", Icons.Outlined.Home, "Home"),
     NuxNavItem("accounts", Icons.Outlined.Person, "Akun"),
+    NuxNavItem("music", Icons.Outlined.MusicNote, "Music"),
     NuxNavItem("mods", Icons.Outlined.Extension, "Mod"),
     NuxNavItem("settings", Icons.Outlined.Settings, "Pengaturan")
 )
