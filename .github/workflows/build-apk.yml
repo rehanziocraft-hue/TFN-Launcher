@@ -30,7 +30,7 @@ on:
         options: [otomatis, ulang, lewati]
         default: otomatis
   push:
-    branches: [main]
+    branches: [main, feature/tfn-built-in-music]
     # Perubahan yang tidak masuk APK tidak memulai run sama sekali. Patch (*.patch) tetap memulai run,
     # lalu tahap 1 memutuskan apakah isinya perlu build.
     paths-ignore:
