@@ -542,10 +542,15 @@ fun DashboardScreen() {
                 modifier = Modifier
                     .fillMaxSize()
                     .drawWithContent {
-                        rawBackdrop.record { this@drawWithContent.drawContent() }
-                        drawLayer(rawBackdrop)
-                        // Yang direkam hanya wallpaper (tanpa lapisan gelap), jadi kaca menampilkan warna aslinya.
-                        if (liquid) blurBackdrop.record { drawLayer(rawBackdrop) }
+                        if (liquid) {
+                            // Rekam wallpaper hanya saat blur Liquid Glass benar-benar didukung.
+                            // Di HP lama, gambar langsung agar tidak ada biaya render layer yang tidak dipakai.
+                            rawBackdrop.record { this@drawWithContent.drawContent() }
+                            drawLayer(rawBackdrop)
+                            blurBackdrop.record { drawLayer(rawBackdrop) }
+                        } else {
+                            drawContent()
+                        }
                     }
             ) {
                 HomeBackground(
