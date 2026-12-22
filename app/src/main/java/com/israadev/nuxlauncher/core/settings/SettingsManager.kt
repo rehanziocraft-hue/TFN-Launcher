@@ -15,7 +15,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 
 object SettingsManager {
     /** Nomor gelombang penyederhanaan bawaan terbaru (lihat [applyPerfDefaults]). */
-    private const val PERF_REV = 1
+    private const val PERF_REV = 2
 
     private val gson = Gson()
     private val _settings = MutableStateFlow(LauncherSettings())
@@ -181,7 +181,12 @@ object SettingsManager {
      */
     private fun applyPerfDefaults(s: LauncherSettings): LauncherSettings {
         if (s.perfRev >= PERF_REV) return s
-        return s.copy(homeBgAnimate = false, homeAmbientEnabled = false, perfRev = PERF_REV)
+        return s.copy(
+            homeBgAnimate = false,
+            homeAmbientEnabled = false,
+            uiStyle = if (s.uiStyle == "default") "liquid" else s.uiStyle,
+            perfRev = PERF_REV
+        )
     }
 
     /**
@@ -192,7 +197,7 @@ object SettingsManager {
     private fun migrateTheme(s: LauncherSettings): LauncherSettings {
         if (s.uiStyle != "simple") return s
         return s.copy(
-            uiStyle = "default",
+            uiStyle = "liquid",
             uiTintOn = true,
             accentColor = legacySimpleAccentId(s.simpleHue, s.simpleTone)
         )
