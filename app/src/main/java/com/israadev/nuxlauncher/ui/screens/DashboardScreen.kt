@@ -34,6 +34,7 @@ import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.FileDownload
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Person
+import androidx.compose.material.icons.outlined.MusicNote
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.VisibilityOff
 import com.israadev.nuxlauncher.ui.theme.AmberUi
@@ -731,6 +732,10 @@ fun DashboardScreen() {
                                 },
                                 modifier = Modifier.fillMaxSize()
                             )
+                            "music" -> MusicScreen(
+                                onNavigateBack = { currentTab = "home" },
+                                modifier = Modifier.fillMaxSize()
+                            )
                             "accounts" -> AccountsScreen(
                                 onNavigateBack = { currentTab = "home" },
                                 onOpenMods = openMods,
@@ -1021,7 +1026,7 @@ private fun HomeScene(
         if (skinShown && account != null) {
             val rowWidthDp = designWidthDp - startInset.value - endInset.value - 32f
             val skinFit = ((rowWidthDp - HOME_MIN_GAP_DP) /
-                (HOME_NAV_ITEM_DP * 4 + HOME_NAV_CHROME_DP + HOME_MAIN_BUTTON_DP).toFloat()).coerceIn(0.7f, 1f)
+                (HOME_NAV_ITEM_DP * 5 + HOME_NAV_CHROME_DP + HOME_MAIN_BUTTON_DP).toFloat()).coerceIn(0.7f, 1f)
             AccountSkinPreview(
                 account = account,
                 forHome = true,
@@ -1419,6 +1424,7 @@ private val HOME_NAV_ITEMS = listOf(
     Triple("home", "Home", Icons.Outlined.Home),
     Triple("mods", "Mod", Icons.Outlined.FileDownload),
     Triple("accounts", "Akun", Icons.Outlined.Person),
+    Triple("music", "Music", Icons.Outlined.MusicNote),
     Triple("settings", "Pengaturan", Icons.Outlined.Tune)
 )
 
