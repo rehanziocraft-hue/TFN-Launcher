@@ -1498,9 +1498,9 @@ fun SettingsScreen(
                                 SettingChoiceRow(
                                     title = "Gaya tampilan",
                                     desc = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                                        "Default memakai tema AmberLauncher sendiri. Liquid Glass memburamkan latar di belakang panel dan tombol."
+                                        "Liquid Glass memburamkan latar di belakang panel dan tombol."
                                     } else {
-                                        "Liquid Glass butuh Android 12 ke atas, di HP ini otomatis memakai Default."
+                                        "Liquid Glass versi ringan tanpa blur agar tetap lancar di Android lama."
                                     },
                                     options = AmberStyle.entries.map { it.id to it.label },
                                     selected = AmberStyle.fromId(uiStyleId).id,
