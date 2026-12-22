@@ -247,15 +247,11 @@
             android:foregroundServiceType="dataSync"
             tools:ignore="MissingClass" />
 
-        <!-- Media3 music playback service. Required by SessionToken in MusicScreen. -->
+        <!-- Pemutar musik lokal TFN; berjalan sebagai foreground service saat musik diputar. -->
         <service
             android:name="com.israadev.nuxlauncher.core.TfnMusicService"
             android:exported="false"
-            android:foregroundServiceType="mediaPlayback">
-            <intent-filter>
-                <action android:name="androidx.media3.session.MediaSessionService" />
-            </intent-filter>
-        </service>
+            android:foregroundServiceType="mediaPlayback" />
 
         <!-- Satu proses dengan GameActivity supaya perekam berbagi status dan mati bersama game -->
         <service
