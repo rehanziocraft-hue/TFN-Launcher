@@ -1,5 +1,7 @@
 package com.israadev.nuxlauncher.core
 
+import androidx.media3.common.AudioAttributes
+import androidx.media3.common.C
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.session.MediaSession
 import androidx.media3.session.MediaSessionService
@@ -13,6 +15,13 @@ class TfnMusicService : MediaSessionService() {
         val player = ExoPlayer.Builder(this)
             .setHandleAudioBecomingNoisy(true)
             .build()
+        player.setAudioAttributes(
+            AudioAttributes.Builder()
+                .setUsage(C.USAGE_MEDIA)
+                .setContentType(C.AUDIO_CONTENT_TYPE_MUSIC)
+                .build(),
+            true
+        )
         mediaSession = MediaSession.Builder(this, player).build()
     }
 
