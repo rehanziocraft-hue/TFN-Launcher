@@ -51,7 +51,7 @@ private val TFN_MUSIC_TRACKS = listOf(
     TfnMusicTrack(5, "Rough Day", "Artist not confirmed"),
     TfnMusicTrack(6, "Parfum d'étoiles", "Ichiko Aoba"),
     TfnMusicTrack(7, "Duvet", "bôa"),
-    TfnMusicTrack(8, "Show Me How", "Men I Trust"),
+    TfnMusicTrack(8, "Show Me How", "Karaoke version"),
     TfnMusicTrack(9, "Here With Me", "d4vd")
 )
 
