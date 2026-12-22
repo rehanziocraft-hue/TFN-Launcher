@@ -4,6 +4,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.net.Uri
 import android.content.Intent
+import android.media.AudioManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
@@ -33,6 +34,7 @@ import androidx.media3.common.MediaMetadata
 import androidx.media3.common.Player
 import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
+import kotlin.math.roundToInt
 import com.israadev.nuxlauncher.core.TfnMusicService
 import kotlinx.coroutines.delay
 
@@ -57,6 +59,11 @@ private fun uriKey(trackId: Int) = "track_uri_$trackId"
 @Composable
 fun MusicScreen(onNavigateBack: () -> Unit, modifier: Modifier = Modifier) {
     val context = LocalContext.current
+    val audioManager = remember(context) { context.getSystemService(Context.AUDIO_SERVICE) as AudioManager }
+    val maxMusicVolume = remember(audioManager) { audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC).coerceAtLeast(1) }
+    var volumeLevel by remember(audioManager) {
+        mutableFloatStateOf(audioManager.getStreamVolume(AudioManager.STREAM_MUSIC).toFloat() / maxMusicVolume)
+    }
     val prefs = remember(context) { context.getSharedPreferences(TFN_MUSIC_PREFS, Context.MODE_PRIVATE) }
     var audioUris by remember {
         mutableStateOf(TFN_MUSIC_TRACKS.mapNotNull { t ->
@@ -193,6 +200,18 @@ fun MusicScreen(onNavigateBack: () -> Unit, modifier: Modifier = Modifier) {
                         Icon(Icons.Default.SkipNext, contentDescription = "Next")
                     }
                 }
+                Text("Volume", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Slider(
+                    value = volumeLevel,
+                    onValueChange = { level ->
+                        volumeLevel = level
+                        audioManager.setStreamVolume(
+                            AudioManager.STREAM_MUSIC,
+                            (maxMusicVolume * level).roundToInt().coerceIn(0, maxMusicVolume),
+                            0
+                        )
+                    }
+                )
             }
         }
 
