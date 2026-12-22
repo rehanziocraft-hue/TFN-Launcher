@@ -36,6 +36,8 @@ import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
 import kotlin.math.roundToInt
 import com.israadev.nuxlauncher.core.TfnMusicService
+import com.israadev.nuxlauncher.ui.theme.AmberUi
+import com.israadev.nuxlauncher.ui.theme.amberGlass
 import kotlinx.coroutines.delay
 
 private data class TfnMusicTrack(val id: Int, val title: String, val artist: String)
@@ -163,21 +165,22 @@ fun MusicScreen(onNavigateBack: () -> Unit, modifier: Modifier = Modifier) {
             IconButton(onClick = onNavigateBack) {
                 Icon(Icons.Default.ArrowBack, contentDescription = "Back")
             }
-            Icon(Icons.Outlined.LibraryMusic, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(30.dp))
+            Icon(Icons.Outlined.LibraryMusic, contentDescription = null, tint = AmberUi.AccentSoft, modifier = Modifier.size(30.dp))
             Column(Modifier.padding(start = 10.dp).weight(1f)) {
-                Text("TFN MUSIC", fontSize = 22.sp, fontWeight = FontWeight.Bold)
-                Text("$readyCount / 10 audio files added", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
+                Text("TFN MUSIC", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = AmberUi.Text)
+                Text("$readyCount / 10 audio files added", color = AmberUi.TextDim, fontSize = 12.sp)
             }
         }
 
         Card(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(18.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+            modifier = Modifier.amberGlass(RoundedCornerShape(18.dp)),
+            colors = CardDefaults.cardColors(containerColor = androidx.compose.ui.graphics.Color.Transparent)
         ) {
             Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                Text(currentTrack?.title ?: "Nothing playing", fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
-                Text(currentTrack?.artist ?: "Choose an imported track", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
+                Text(currentTrack?.title ?: "Nothing playing", fontWeight = FontWeight.SemiBold, fontSize = 16.sp, color = AmberUi.Text)
+                Text(currentTrack?.artist ?: "Choose an imported track", color = AmberUi.TextDim, fontSize = 12.sp)
                 Slider(
                     value = progress,
                     onValueChange = { progress = it },
@@ -185,7 +188,7 @@ fun MusicScreen(onNavigateBack: () -> Unit, modifier: Modifier = Modifier) {
                     enabled = durationMs > 0
                 )
                 Row {
-                    Text(formatMusicTime(positionMs), fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(formatMusicTime(positionMs), fontSize = 11.sp, color = AmberUi.TextDim)
                     Spacer(Modifier.weight(1f))
                     Text(formatMusicTime(durationMs), fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
@@ -200,7 +203,7 @@ fun MusicScreen(onNavigateBack: () -> Unit, modifier: Modifier = Modifier) {
                         Icon(Icons.Default.SkipNext, contentDescription = "Next")
                     }
                 }
-                Text("Volume", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("Volume", fontSize = 11.sp, color = AmberUi.TextDim)
                 Slider(
                     value = volumeLevel,
                     onValueChange = { level ->
@@ -215,11 +218,11 @@ fun MusicScreen(onNavigateBack: () -> Unit, modifier: Modifier = Modifier) {
             }
         }
 
-        Text("PLAYLIST · 10 TRACKS", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+        Text("PLAYLIST · 10 TRACKS", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = AmberUi.AccentSoft)
         Text(
             "Pilih Add audio untuk memasangkan file audio yang kamu miliki atau berhak gunakan. TFN tidak menyertakan rekaman berhak cipta.",
             fontSize = 11.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            color = AmberUi.TextDim
         )
         LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             items(TFN_MUSIC_TRACKS, key = { it.id }) { track ->
@@ -227,14 +230,15 @@ fun MusicScreen(onNavigateBack: () -> Unit, modifier: Modifier = Modifier) {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(14.dp),
+                    modifier = Modifier.amberGlass(RoundedCornerShape(14.dp)),
                     colors = CardDefaults.cardColors(
-                        containerColor = if (currentTrackId == track.id) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surface
+                        containerColor = if (currentTrackId == track.id) AmberUi.Accent.copy(alpha = 0.20f) else androidx.compose.ui.graphics.Color.Transparent
                     )
                 ) {
                     Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 9.dp), verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
-                            Text(track.title, fontWeight = FontWeight.SemiBold, maxLines = 1)
-                            Text(track.artist, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(track.title, fontWeight = FontWeight.SemiBold, maxLines = 1, color = AmberUi.Text)
+                            Text(track.artist, fontSize = 11.sp, color = AmberUi.TextDim)
                         }
                         if (hasAudio) {
                             IconButton(onClick = { playTrack(track.id) }) {
@@ -256,7 +260,7 @@ fun MusicScreen(onNavigateBack: () -> Unit, modifier: Modifier = Modifier) {
         if (controller == null) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 CircularProgressIndicator(Modifier.size(14.dp), strokeWidth = 2.dp)
-                Text("Connecting music player…", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("Connecting music player…", fontSize = 11.sp, color = AmberUi.TextDim)
             }
         }
     }
