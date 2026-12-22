@@ -2,7 +2,7 @@
 
 <img src="docs/site/assets/icon-192.png" alt="Logo AmberLauncher" width="112" height="112">
 
-# AmberLauncher
+# TFN Launcher
 
 Launcher Minecraft Java Edition untuk Android.
 
@@ -18,7 +18,7 @@ Launcher Minecraft Java Edition untuk Android.
 
 ## Tentang
 
-AmberLauncher adalah launcher untuk memainkan Minecraft Java Edition di Android. Alurnya sederhana: buat instance, pasang mod bila perlu, lalu main.
+TFN Launcher adalah launcher Fork dari Amber launcher untuk memainkan Minecraft Java Edition di Android. Alurnya sederhana: buat instance, pasang mod bila perlu, lalu main.
 
 - **Instance terpisah**: tiap instance punya versi, mod, dan pengaturan sendiri.
 - **Setelan awal otomatis**: RAM game, skala resolusi, dan jarak pandang menyesuaikan RAM perangkat, dan semuanya bisa diubah.
@@ -41,7 +41,7 @@ Pembaruan berikutnya bisa dipasang langsung dari dalam launcher (**Pengaturan > 
 
 ## Cara mulai
 
-1. **Buka AmberLauncher.** Tidak ada izin penyimpanan yang diminta. Data game (dunia, mod, instance) disimpan di folder AmberLauncher sendiri: `Android/data/com.itsvynzzzz.amberlauncher/files/amberlauncher`. Pengguna lama yang datanya masih di folder lama ditawari memindahkannya (bisa dibatalkan, dan tersedia juga di **Pengaturan > Penyimpanan data**).
+1. **Buka TFN Launcher.** Tidak ada izin penyimpanan yang diminta. Data game (dunia, mod, instance) disimpan di folder AmberLauncher sendiri: `Android/data/com.itsvynzzzz.amberlauncher/files/amberlauncher`. Pengguna lama yang datanya masih di folder lama ditawari memindahkannya (bisa dibatalkan, dan tersedia juga di **Pengaturan > Penyimpanan data**).
 2. **Tambahkan akun** di menu **Akun**: Microsoft untuk bermain online, atau offline untuk bermain sendiri.
 3. **Buat instance** lewat **Buat Instance**: pilih versi Minecraft, lalu Vanilla, Fabric, Forge, atau NeoForge.
 4. Di **Home**, tekan **UNDUH** dan tunggu selesai (butuh internet), lalu tekan **PLAY**.
