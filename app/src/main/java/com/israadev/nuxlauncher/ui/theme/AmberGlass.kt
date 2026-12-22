@@ -79,6 +79,22 @@ fun Modifier.amberGlass(shape: Shape, kind: AmberGlassKind = AmberGlassKind.Pane
                 drawRect(glow)
             }
             .then(if (AmberUi.outlineOn) Modifier.border(0.8.dp, rim, shape) else Modifier)
+    } else if (style == AmberStyle.LIQUID) {
+        // Fallback hemat GPU untuk Android lama dan overlay tanpa backdrop:
+        // tidak memakai blur atau layer tambahan, hanya gradasi transparan + rim tipis.
+        val glass = Brush.verticalGradient(
+            0f to Color.White.copy(alpha = 0.13f),
+            0.42f to (if (kind == AmberGlassKind.Home) AmberUi.HomeGlass else AmberUi.Surface),
+            1f to Color.Black.copy(alpha = 0.34f)
+        )
+        val rim = Brush.linearGradient(
+            0f to Color.White.copy(alpha = 0.38f * AmberUi.outlineStrength),
+            0.55f to Color.White.copy(alpha = 0.08f * AmberUi.outlineStrength),
+            1f to Color.White.copy(alpha = 0.24f * AmberUi.outlineStrength)
+        )
+        this
+            .background(glass, shape)
+            .then(if (AmberUi.outlineOn) Modifier.border(0.8.dp, rim, shape) else Modifier)
     } else {
         val fill = if (kind == AmberGlassKind.Home) AmberUi.HomeGlass else AmberUi.Surface
         val edge = if (kind == AmberGlassKind.Home) AmberUi.HomeGlassEdge else AmberUi.Outline
