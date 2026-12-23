@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Membangun APK 32-bit (armeabi-v7a) AmberLauncher. Dijalankan oleh GitHub Actions
+# Membangun APK 32-bit (armeabi-v7a) TFN Launcher. Dijalankan oleh GitHub Actions
 # (langkah "Bangun APK 32-bit" di .github/workflows/build-apk.yml) setelah APK 64-bit selesai.
 #
 # Kenapa lewat skrip dan bukan berkas di repo: pustaka dan runtime 32-bit totalnya >100 MB,
@@ -42,7 +42,7 @@ TMP="${RUNNER_TEMP:-/tmp}"
 WORK="$TMP/amber-arm32"
 UP="$TMP/zalith-upstream"
 OUT="$ROOT/dist"
-APK_NAME="AmberLauncher-${VERSION_NAME}-32bit.apk"
+APK_NAME="TFN-Launcher-${VERSION_NAME}-32bit.apk"
 
 STAGE="1/6 pasang NDK"
 echo "== 1/6 Pasang NDK $NDK_VERSION =="
