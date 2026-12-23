@@ -22,7 +22,7 @@ object AppLinks {
 
     /**
      * Repo GitHub tempat rilis APK diterbitkan ("pemilik/nama"). Dipakai pengecek pembaruan
-     * (core/update/UpdateChecker) untuk membaca daftar Release.
+     * (core/update/UpdateChecker) untuk membaca daftar Release TFN, bukan rilis AmberLauncher.
      */
-    const val GITHUB_REPO = "ItsVynzzzz/AmberLauncher"
+    const val GITHUB_REPO = "rehanziocraft-hue/TFN-Launcher"
 }
