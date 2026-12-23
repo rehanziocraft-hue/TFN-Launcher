@@ -137,6 +137,7 @@ import com.israadev.nuxlauncher.R
 import com.israadev.nuxlauncher.core.account.AccountManager
 import com.israadev.nuxlauncher.core.background.BgImportResult
 import com.israadev.nuxlauncher.core.background.HomeVideo
+import com.israadev.nuxlauncher.core.background.BundledHomeBackground
 import com.israadev.nuxlauncher.core.crash.CrashManager
 import com.israadev.nuxlauncher.core.download.MinecraftDownloader
 import com.israadev.nuxlauncher.core.horizon.StarlingEngine
@@ -256,12 +257,14 @@ fun DashboardScreen() {
     var hasVideoBg by remember { mutableStateOf(bgFile.exists() && bgVideoFile.exists()) }
     var bgVersion by remember { mutableIntStateOf(0) }
     var showBgDialog by remember { mutableStateOf(false) }
+    var showBuiltInBgDialog by remember { mutableStateOf(false) }
+    var isBuiltInBg by remember { mutableStateOf(BundledHomeBackground.isBuiltIn(context)) }
 
     // Animasi latar (GIF/video) boleh jalan atau tidak, plus suara video dan cahaya ambient.
     val powerSave = rememberPowerSaveMode()
     val animateBackground = launcherSettings.homeBgAnimate &&
         !(launcherSettings.homeBgPauseOnPowerSave && powerSave)
-    val videoVolume = if (launcherSettings.homeBgSound) {
+    val videoVolume = if (!isBuiltInBg && launcherSettings.homeBgSound) {
         val p = launcherSettings.homeBgVolume.coerceIn(0, 100) / 100f
         p * p
     } else {
@@ -277,6 +280,8 @@ fun DashboardScreen() {
                     BgImportResult.IMAGE, BgImportResult.VIDEO -> {
                         hasCustomBg = bgFile.exists()
                         hasVideoBg = bgVideoFile.exists()
+                        isBuiltInBg = false
+                        File(context.filesDir, BundledHomeBackground.BUILT_IN_MARKER).delete()
                         bgVersion++
                         val msg = if (result == BgImportResult.VIDEO) {
                             "Video dipasang sebagai latar. Suara dan ambient diatur di Pengaturan > Tampilan > Latar & efek"
@@ -780,16 +785,45 @@ fun DashboardScreen() {
                     showBgDialog = false
                     pickBackground.launch(arrayOf("image/*", "video/*"))
                 },
+                onBuiltIn = {
+                    showBgDialog = false
+                    showBuiltInBgDialog = true
+                },
                 onReset = {
                     showBgDialog = false
                     bgFile.delete()
                     bgVideoFile.delete()
+                    File(context.filesDir, BundledHomeBackground.BUILT_IN_MARKER).delete()
+                    isBuiltInBg = false
                     hasCustomBg = false
                     hasVideoBg = false
                     bgVersion++
                     Toast.makeText(context, "Latar belakang dikembalikan ke bawaan", Toast.LENGTH_SHORT).show()
                 },
                 onDismiss = { showBgDialog = false }
+            )
+        }
+
+        if (showBuiltInBgDialog) {
+            BuiltInBackgroundDialog(
+                onSelect = { clip ->
+                    showBuiltInBgDialog = false
+                    scope.launch {
+                        val installed = withContext(Dispatchers.IO) {
+                            BundledHomeBackground.install(context, clip)
+                        }
+                        if (installed) {
+                            hasCustomBg = true
+                            hasVideoBg = true
+                            isBuiltInBg = true
+                            bgVersion++
+                            Toast.makeText(context, "VidGap: ${clip.title} dipasang", Toast.LENGTH_SHORT).show()
+                        } else {
+                            Toast.makeText(context, "Video bawaan gagal dipasang", Toast.LENGTH_LONG).show()
+                        }
+                    }
+                },
+                onDismiss = { showBuiltInBgDialog = false }
             )
         }
 
@@ -1841,6 +1875,7 @@ private fun HomeStillBackground(
 private fun BackgroundDialog(
     hasCustom: Boolean,
     onPick: () -> Unit,
+    onBuiltIn: () -> Unit,
     onReset: () -> Unit,
     onDismiss: () -> Unit
 ) {
@@ -1904,6 +1939,22 @@ private fun BackgroundDialog(
                     fontWeight = FontWeight.Black,
                     fontSize = 15.sp,
                     letterSpacing = 0.5.sp
+                )
+            }
+
+            Spacer(modifier = Modifier.height(10.dp))
+            NuxButton(
+                onClick = onBuiltIn,
+                backgroundColor = NuxColors.SurfaceWhite,
+                contentColor = NuxColors.DarkGray,
+                modifier = Modifier.fillMaxWidth(),
+                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp)
+            ) {
+                Text(
+                    text = "PILIH VIDGAP (5 VIDEO BAWAAN)",
+                    fontWeight = FontWeight.Black,
+                    fontSize = 14.sp,
+                    letterSpacing = 0.3.sp
                 )
             }
 
