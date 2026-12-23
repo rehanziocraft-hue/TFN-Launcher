@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="docs/site/assets/icon-192.png" alt="Logo AmberLauncher" width="112" height="112">
+<img src="docs/site/assets/icon-192.png" alt="Logo TFN Launcher" width="112" height="112">
 
 # TFN Launcher
 
 Launcher Minecraft Java Edition untuk Android.
 
-[![Rilis terbaru](https://img.shields.io/github/v/release/ItsVynzzzz/AmberLauncher?include_prereleases&label=rilis)](https://github.com/ItsVynzzzz/AmberLauncher/releases)
+[![Rilis terbaru](https://img.shields.io/github/v/release/rehanziocraft-hue/TFN-Launcher?include_prereleases&label=rilis)](https://github.com/rehanziocraft-hue/TFN-Launcher/releases)
 [![Lisensi: GPL v3](https://img.shields.io/badge/Lisensi-GPLv3-blue.svg)](LICENSE)
 [![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B%20(API%2026)-3DDC84?logo=android&logoColor=white)](https://developer.android.com)
 
-[**Unduh**](#unduh) · [Cara mulai](#cara-mulai) · [Fitur](#fitur) · [Bantuan](#bantuan) · [Kredit](#lisensi-dan-kredit) · [Situs web](https://itsvynzzzz.github.io/AmberLauncher/) · [English](README.en.md)
+[**Unduh**](#unduh) · [Cara mulai](#cara-mulai) · [Fitur](#fitur) · [Bantuan](#bantuan) · [Kredit](#lisensi-dan-kredit) · [English](README.en.md)
 
 </div>
 
@@ -28,7 +28,7 @@ Tampilannya gelap transparan dengan aksen kuning amber. Laporan bug dan masukan 
 
 ## Unduh
 
-APK tersedia di halaman **[Releases](https://github.com/ItsVynzzzz/AmberLauncher/releases)** atau lewat [situs web](https://itsvynzzzz.github.io/AmberLauncher/), lalu pasang di HP-mu.
+APK tersedia di halaman **[Releases](https://github.com/rehanziocraft-hue/TFN-Launcher/releases)** atau lewat [situs web](https://itsvynzzzz.github.io/AmberLauncher/), lalu pasang di HP-mu.
 
 **Kebutuhan:** Android 8.0 (API 26) atau lebih baru, RAM 3 GB ke atas (4 GB lebih nyaman), dan ruang kosong beberapa GB.
 
@@ -82,8 +82,8 @@ Pembaruan berikutnya bisa dipasang langsung dari dalam launcher (**Pengaturan > 
 - **Game tertutup sendiri atau crash**: beri RAM game tidak lebih dari sekitar setengah RAM HP, tutup aplikasi lain, atau turunkan rasio resolusi di **Pengaturan**. Laporan crash bisa dilihat dari dalam aplikasi.
 - **FPS rendah**: kecilkan jarak pandang, turunkan rasio resolusi, atau coba renderer lain di **Pengaturan**.
 - **Mod tidak jalan**: pastikan loader dan versi Minecraft instance sama dengan yang dibutuhkan mod.
-- **Menemukan bug?** Buka [Issue](https://github.com/ItsVynzzzz/AmberLauncher/issues) dan sertakan versi AmberLauncher, model HP dan versi Android, langkah yang menimbulkan masalah, serta log. Log yang dibagikan dari launcher sudah dibersihkan dari token dan kata sandi.
-- **Punya ide atau mau ngobrol?** Gabung [Discord](https://discord.gg/NHNf9T4kuf) untuk memberi ide, melaporkan bug, dan bertanya.
+- **Menemukan bug?** Buka [Issue](https://github.com/rehanziocraft-hue/TFN-Launcher/issues) dan sertakan versi AmberLauncher, model HP dan versi Android, langkah yang menimbulkan masalah, serta log. Log yang dibagikan dari launcher sudah dibersihkan dari token dan kata sandi.
+- **Punya ide atau mau ngobrol?** Gunakan halaman [Discussions](https://github.com/rehanziocraft-hue/TFN-Launcher/discussions) bila tersedia, atau buka [Issue](https://github.com/rehanziocraft-hue/TFN-Launcher/issues) untuk melaporkan bug dan memberi masukan.
 
 ## Privasi dan keamanan
 
@@ -97,8 +97,8 @@ Pembaruan berikutnya bisa dipasang langsung dari dalam launcher (**Pengaturan > 
 Butuh JDK 17 dan Android SDK (compile SDK 37, min SDK 26).
 
 ```bash
-git clone https://github.com/ItsVynzzzz/AmberLauncher.git
-cd AmberLauncher
+git clone https://github.com/rehanziocraft-hue/TFN-Launcher.git
+cd TFN-Launcher
 cp local.properties.example local.properties   # isi sdk.dir
 ./gradlew assembleRelease
 ```
