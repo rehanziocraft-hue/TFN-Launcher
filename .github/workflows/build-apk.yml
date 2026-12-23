@@ -704,12 +704,12 @@ jobs:
             "$APKSIGNER" verify --print-certs "dist/TFN-Launcher-${VERSION_NAME}-64bit-arm64-v8a-RECOMMENDED.apk" | grep -i "SHA-256" || true
           fi
 
-      # APK 32-bit dibangun terpisah (scripts/build-arm32.sh, ada setelah patch 32-bit diterapkan) dan
-      # TIDAK boleh menggagalkan APK 64-bit: bila langkah ini gagal, rilis tetap terbit dengan APK
-      # 64-bit saja dan penyebabnya bisa dibaca di log langkah ini. Skrip bekerja di salinan repo,
-      # jadi pohon kerja asli tidak berubah. Hanya untuk rilis: build uji cukup 64-bit (lebih cepat).
+      # APK 32-bit dibangun terpisah (scripts/build-arm32.sh, ada setelah patch 32-bit diterapkan).
+      # Langkah ini dijalankan untuk build uji maupun rilis supaya artifact selalu menyediakan ARM64 dan ARM32.
+      # Kegagalan build 32-bit tidak menggagalkan APK 64-bit; penyebabnya terlihat di log langkah ini.
+      # Skrip bekerja di salinan repo, jadi pohon kerja utama tidak berubah.
       - name: Bangun APK 32-bit (armeabi-v7a)
-        if: hashFiles('scripts/build-arm32.sh') != '' && env.RILIS == 'true'
+        if: hashFiles('scripts/build-arm32.sh') != ''
         continue-on-error: true
         env:
           AMBER_KEYSTORE_PASSWORD: ${{ secrets.AMBER_KEYSTORE_PASSWORD }}
