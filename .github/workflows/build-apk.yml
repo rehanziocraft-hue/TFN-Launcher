@@ -814,6 +814,20 @@ jobs:
               echo "Full changelog: https://github.com/${GITHUB_REPOSITORY}/compare/${PREV_TAG}...${RELEASE_TAG}"
             fi
           } > "$NOTES"
+          # GitHub Releases API membatasi body catatan rilis sekitar 125 KB.
+          # Changelog proyek dapat jauh lebih panjang; potong dengan aman agar Release tetap bisa dibuat.
+          python3 - "$NOTES" <<'PY'
+          import pathlib, sys
+          p = pathlib.Path(sys.argv[1])
+          raw = p.read_bytes()
+          limit = 100_000
+          if len(raw) > limit:
+              marker = b"\n\n_Changelog dipotong agar sesuai batas GitHub Releases._\n"
+              raw = raw[:limit - len(marker)]
+              raw = raw.rsplit(b"\n", 1)[0] + marker
+              p.write_bytes(raw)
+              print(f"Catatan rilis dipangkas menjadi {len(raw)} byte.")
+          PY
           cat "$NOTES"
 
           if [ "$RILIS" != true ]; then
