@@ -1,24 +1,24 @@
 <div align="center">
 
-<img src="docs/site/assets/icon-192.png" alt="AmberLauncher logo" width="112" height="112">
+<img src="docs/site/assets/icon-192.png" alt="TFN Launcher logo" width="112" height="112">
 
-# AmberLauncher
+# TFN Launcher
 
 A Minecraft Java Edition launcher for Android.
 
-[![Latest release](https://img.shields.io/github/v/release/ItsVynzzzz/AmberLauncher?include_prereleases&label=release)](https://github.com/ItsVynzzzz/AmberLauncher/releases)
+[![Latest release](https://img.shields.io/github/v/release/rehanziocraft-hue/TFN-Launcher?include_prereleases&label=release)](https://github.com/rehanziocraft-hue/TFN-Launcher/releases)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 [![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B%20(API%2026)-3DDC84?logo=android&logoColor=white)](https://developer.android.com)
 
-[**Download**](#download) · [Getting started](#getting-started) · [Features](#features) · [Help](#help) · [Credits](#license-and-credits) · [Website](https://itsvynzzzz.github.io/AmberLauncher/en/) · [Bahasa Indonesia](README.md)
+[**Download**](#download) · [Getting started](#getting-started) · [Features](#features) · [Help](#help) · [Credits](#license-and-credits) · [Bahasa Indonesia](README.md)
 
 </div>
 
-> AmberLauncher is an independent project and is not affiliated with Mojang Studios, Microsoft, or the third-party projects mentioned below.
+> TFN Launcher is an independent fork of AmberLauncher and is not affiliated with Mojang Studios, Microsoft, or the third-party projects mentioned below.
 
 ## About
 
-AmberLauncher is a launcher for playing Minecraft Java Edition on Android. The flow is simple: create an instance, add mods if you like, and play.
+TFN Launcher is a launcher for playing Minecraft Java Edition on Android, based on AmberLauncher. The flow is simple: create an instance, add mods if you like, and play.
 
 - **Separate instances**: each instance has its own version, mods, and settings.
 - **Automatic starting values**: game RAM, resolution scale, and render distance follow the device's RAM, and all of them can be changed.
@@ -28,7 +28,7 @@ It uses a translucent dark theme with an amber accent. Bug reports and feedback 
 
 ## Download
 
-The APK is available on the **[Releases](https://github.com/ItsVynzzzz/AmberLauncher/releases)** page or through the [website](https://itsvynzzzz.github.io/AmberLauncher/en/); install it on your phone.
+The APK is available on the **[Releases](https://github.com/rehanziocraft-hue/TFN-Launcher/releases)** page or through the [website](https://itsvynzzzz.github.io/AmberLauncher/en/); install it on your phone.
 
 **Requirements:** Android 8.0 (API 26) or newer, 3 GB of RAM or more (4 GB is more comfortable), and a few GB of free storage.
 
@@ -82,8 +82,8 @@ Later updates can be installed from inside the launcher (**Settings > Updates**)
 - **The game closes by itself or crashes**: give the game no more than about half of your phone's RAM, close other apps, or lower the resolution ratio in **Settings**. Crash reports can be viewed inside the app.
 - **Low FPS**: lower the render distance, lower the resolution ratio, or try another renderer in **Settings**.
 - **A mod does not work**: make sure the instance's loader and Minecraft version match what the mod requires.
-- **Found a bug?** Open an [issue](https://github.com/ItsVynzzzz/AmberLauncher/issues) with the AmberLauncher version, your phone model and Android version, the steps that cause the problem, and the log. Logs shared from the launcher are scrubbed of tokens and passwords.
-- **Have an idea or want to chat?** Join the [Discord](https://discord.gg/NHNf9T4kuf) to share ideas, report bugs, and ask questions.
+- **Found a bug?** Open an [issue](https://github.com/rehanziocraft-hue/TFN-Launcher/issues) with the AmberLauncher version, your phone model and Android version, the steps that cause the problem, and the log. Logs shared from the launcher are scrubbed of tokens and passwords.
+- **Have an idea or want to chat?** Use the repository [Discussions](https://github.com/rehanziocraft-hue/TFN-Launcher/discussions), if enabled, or open an [issue](https://github.com/rehanziocraft-hue/TFN-Launcher/issues) to report bugs and share feedback.
 
 ## Privacy and security
 
@@ -97,8 +97,8 @@ Later updates can be installed from inside the launcher (**Settings > Updates**)
 Requires JDK 17 and the Android SDK (compile SDK 37, min SDK 26).
 
 ```bash
-git clone https://github.com/ItsVynzzzz/AmberLauncher.git
-cd AmberLauncher
+git clone https://github.com/rehanziocraft-hue/TFN-Launcher.git
+cd TFN-Launcher
 cp local.properties.example local.properties   # fill in sdk.dir
 ./gradlew assembleRelease
 ```
