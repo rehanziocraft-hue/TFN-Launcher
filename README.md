@@ -14,7 +14,7 @@ Launcher Minecraft Java Edition untuk Android.
 
 </div>
 
-> AmberLauncher adalah proyek independen dan tidak berafiliasi dengan Mojang Studios, Microsoft, maupun proyek pihak ketiga yang disebut di bawah.
+> FTN launcher adalah proyek fork dari Amberlauncher dan tidak berafiliasi dengan Mojang Studios, Microsoft, maupun proyek pihak ketiga yang disebut di bawah.
 
 ## Tentang
 
