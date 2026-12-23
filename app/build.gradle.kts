@@ -50,9 +50,9 @@ if (isOfficialRepoBuild && !hasReleaseKey) {
     )
 }
 
-// APK 32-bit (armeabi-v7a) dibangun terpisah oleh scripts/build-arm32.sh dengan AMBER_ABI=arm32.
-// Tanpa variabel itu (build biasa dan APK 64-bit) semua pengaturan di bawah sama persis seperti
-// sebelumnya: hanya arm64-v8a, tanpa build native.
+// APK ARM64 (arm64-v8a) dibuat oleh build utama. APK ARM32 (armeabi-v7a) dibuat terpisah
+// oleh scripts/build-arm32.sh dengan AMBER_ABI=arm32. Keduanya dipublikasikan sebagai APK terpisah;
+// jangan gabungkan ABI tanpa memastikan semua pustaka native tersedia untuk masing-masing arsitektur.
 val buildArm32 = System.getenv("AMBER_ABI") == "arm32"
 
 // Discord Rich Presence (opsional). SDK resmi Discord berlisensi dan TIDAK boleh ada di repo publik. Workflow
